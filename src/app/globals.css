@@ -1,0 +1,144 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #fdfaf4;
+  --olive: #3d5230;
+  --gold: #c9a84c;
+  --gold-light: #e8d08a;
+  --gold-dark: #9b7d2e;
+  --brown-dark: #1a0e06;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  direction: rtl;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: var(--cream);
+  color: var(--brown-dark);
+  margin: 0;
+  padding: 0;
+}
+
+/* Luxury background texture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #f2ede3;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #c9a84c, #9b7d2e);
+  border-radius: 3px;
+}
+
+/* Gold shimmer animation */
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.gold-shimmer {
+  animation: shimmer 2.5s ease-in-out infinite;
+}
+
+/* Luxury gold text gradient */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #c9a84c 0%, #e8d08a 50%, #9b7d2e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Fade in up animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-in {
+  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Staggered fade-in for children */
+.fade-in-delay-1 { animation-delay: 0.05s; opacity: 0; animation: fadeInUp 0.4s 0.05s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.fade-in-delay-2 { animation-delay: 0.1s;  opacity: 0; animation: fadeInUp 0.4s 0.10s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.fade-in-delay-3 { animation-delay: 0.15s; opacity: 0; animation: fadeInUp 0.4s 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* Loading dots */
+@keyframes loadingPulse {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50%       { opacity: 1;    transform: scale(1);    }
+}
+.loading-dot {
+  animation: loadingPulse 1.4s ease-in-out infinite;
+  border-radius: 50%;
+}
+.loading-dot:nth-child(2) { animation-delay: 0.2s; }
+.loading-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Gold border glow */
+@keyframes goldGlow {
+  0%, 100% { box-shadow: 0 0 8px 0 rgba(201,168,76,0.25); }
+  50%       { box-shadow: 0 0 20px 0 rgba(201,168,76,0.5); }
+}
+.gold-glow {
+  animation: goldGlow 3s ease-in-out infinite;
+}
+
+/* Luxury card */
+.luxury-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(201, 168, 76, 0.18);
+  box-shadow:
+    0 1px 0 rgba(201, 168, 76, 0.1) inset,
+    0 4px 24px rgba(26, 14, 6, 0.08),
+    0 1px 4px rgba(26, 14, 6, 0.04);
+  backdrop-filter: blur(8px);
+}
+
+/* Ornament divider */
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #c9a84c;
+}
+.ornament-divider::before,
+.ornament-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to var(--dir, right), transparent, #c9a84c66, transparent);
+}
